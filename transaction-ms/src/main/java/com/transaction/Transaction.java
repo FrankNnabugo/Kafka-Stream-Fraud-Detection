@@ -1,5 +1,6 @@
 package com.transaction;
 
+import jakarta.annotation.PostConstruct;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
@@ -19,6 +20,7 @@ public class Transaction {
     @Value("${spring.kafka.topics.transaction}")
     private String topic;
 
+    @PostConstruct
     public void sendTransactions(){
 
         for(int i = 1; i<10; i++){
