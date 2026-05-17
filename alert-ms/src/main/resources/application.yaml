@@ -1,0 +1,12 @@
+server:
+  port:
+    9092
+
+spring:
+  application:
+    name: alert-ms
+
+  kafka:
+    bootstrap-servers: localhost:29092
+    topics:
+      output: fraud-transaction

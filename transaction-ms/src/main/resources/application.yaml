@@ -1,0 +1,12 @@
+server:
+  port:
+    9090
+
+spring:
+  application:
+    name: transaction-ms
+
+  kafka:
+    bootstrap-servers: localhost:29092
+    topics:
+      transaction: transaction

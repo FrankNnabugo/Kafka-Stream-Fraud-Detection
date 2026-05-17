@@ -1,0 +1,13 @@
+server:
+  port:
+    9091
+
+spring:
+  application:
+    name: analyzer-ms
+
+  kafka:
+    bootstrap-servers: localhost:29092
+    topics:
+      input: transaction
+      output: fraud-transaction
