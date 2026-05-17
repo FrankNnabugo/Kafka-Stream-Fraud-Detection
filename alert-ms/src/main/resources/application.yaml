@@ -1,6 +1,6 @@
 server:
   port:
-    9092
+    9094
 
 spring:
   application:

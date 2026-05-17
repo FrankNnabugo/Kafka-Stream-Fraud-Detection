@@ -27,9 +27,6 @@ public class Kafka {
     @Value("${spring.kafka.bootstrap-servers}")
     private String bootstrapServers;
 
-    @Value("${spring.kafka.topics.transaction}")
-    private String topic;
-
     private final KafkaTemplate<String, Object> template;
 
     @Bean
@@ -60,7 +57,7 @@ public class Kafka {
 
         @Bean
         public DefaultErrorHandler errorHandler(
-                KafkaTemplate<Object, Object> template) {
+                KafkaTemplate<String, Object> template) {
             DeadLetterPublishingRecoverer recoverer =
                     new DeadLetterPublishingRecoverer(template,
                             (record, ex) -> new TopicPartition(
