@@ -9,6 +9,7 @@ import org.apache.kafka.streams.kstream.Consumed;
 import org.apache.kafka.streams.kstream.KStream;
 import org.apache.kafka.streams.kstream.Produced;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 @Configuration
@@ -24,6 +25,7 @@ public class TransactionTopology {
     @Value("${spring.kafka.topics.output}")
     private String output;
 
+    @Bean
     public KStream<String, TransactionEvent> analyzeTransactions(StreamsBuilder builder){
 
         KStream<String, TransactionEvent> stream = builder

@@ -13,7 +13,7 @@ public class AlertService {
             topics = "${spring.kafka.topics.output}",
             groupId = "alert-ms")
     public void consumeFraudStream(@Payload FraudTransactionEvent event, Acknowledgment ack){
-        log.info("Event received for fraudulent transactions {} - {} - {}",
+        log.info("Alert!! -- Event received for fraudulent transactions {} - {} - {}",
                 event.getEventId(),
                 event.getTransactionId(),
                 event.getAmount());
