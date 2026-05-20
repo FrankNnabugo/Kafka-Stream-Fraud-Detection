@@ -36,9 +36,7 @@ public class KafkaStreamsConfig {
         props.put(ConsumerConfig.AUTO_OFFSET_RESET_CONFIG, "earliest");
         props.put(StreamsConfig.PROCESSING_GUARANTEE_CONFIG,
                 StreamsConfig.EXACTLY_ONCE_V2);
-        props.put(StreamsConfig.NUM_STREAM_THREADS_CONFIG, 3);
-        props.put(StreamsConfig.STATE_DIR_CONFIG,
-                "/tmp/kafka-streams");
+        props.put(StreamsConfig.NUM_STREAM_THREADS_CONFIG, 2);
         props.put(StreamsConfig.COMMIT_INTERVAL_MS_CONFIG, 1000);
 
         return new KafkaStreamsConfiguration(props);
@@ -51,7 +49,7 @@ public class KafkaStreamsConfig {
 
         JsonDeserializer<TransactionEvent> deserializer =
                 new JsonDeserializer<>(TransactionEvent.class, mapper);
-
+        deserializer.addTrustedPackages("*");
         return Serdes.serdeFrom(serializer, deserializer);
     }
 
@@ -62,7 +60,7 @@ public class KafkaStreamsConfig {
 
         JsonDeserializer<FraudTransactionEvent> deserializer =
                 new JsonDeserializer<>(FraudTransactionEvent.class, mapper);
-
+        deserializer.addTrustedPackages("*");
         return Serdes.serdeFrom(serializer, deserializer);
     }
 

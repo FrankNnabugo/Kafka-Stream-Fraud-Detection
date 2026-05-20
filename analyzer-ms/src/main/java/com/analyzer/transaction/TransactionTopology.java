@@ -34,7 +34,8 @@ public class TransactionTopology {
                                 transactionSerde));
 
                 stream
-                        .filter((key, value)-> value.getAmount()>8000)
+                        .filter((key, value)-> value != null && value.getAmount()>8000)
+                        .peek((key, value)-> log.warn("FRAUD ALERT"))
                                 .mapValues(value -> new FraudTransactionEvent(
                                         value.getEventId(),
                                         value.getTransactionId(),
